@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaliGemma Chat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310a37f'/><circle cx='16' cy='16' r='6' fill='white'/></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="newChatBtn" title="New chat" aria-label="New chat">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <div class="title">
+        <span class="title-name">PaliGemma</span>
+        <span class="status-pill" id="statusPill" data-state="loading">
+          <span class="dot"></span><span id="statusText">Loading model…</span>
+        </span>
+      </div>
+      <div class="settings-wrap">
+        <button class="icon-btn" id="settingsBtn" title="Generation settings" aria-label="Generation settings" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </button>
+        <div class="settings" id="settingsPanel" hidden>
+          <h3>Generation</h3>
+          <label class="row">
+            <span>Max new tokens</span>
+            <input type="number" id="maxTokens" min="1" max="512" value="100">
+          </label>
+          <label class="row toggle-row">
+            <span>Sampling</span>
+            <input type="checkbox" id="doSample">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="row">
+            <span>Temperature <output id="tempOut">0.8</output></span>
+            <input type="range" id="temperature" min="0.1" max="2" step="0.05" value="0.8">
+          </label>
+          <label class="row">
+            <span>Top-p <output id="topPOut">0.9</output></span>
+            <input type="range" id="topP" min="0.05" max="1" step="0.05" value="0.9">
+          </label>
+          <p class="hint">Greedy decoding is used when sampling is off. The <em>pt</em> checkpoint answers best to prompts like <code>caption en</code> or <code>answer en what is this?</code></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="chat" id="chat">
+      <div class="empty" id="emptyState">
+        <h1>What’s in this image?</h1>
+        <p>Drop an image anywhere, paste one, or use the <strong>+</strong> button. Then ask a question.</p>
+        <div class="suggestions">
+          <button class="chip" data-prompt="caption en">caption en</button>
+          <button class="chip" data-prompt="answer en what is this?">answer en what is this?</button>
+          <button class="chip" data-prompt="describe en">describe en</button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </main>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="composer">
+        <div class="attachment" id="attachment" hidden>
+          <img id="attachmentImg" alt="Attached image">
+          <button type="button" class="remove" id="removeAttachment" aria-label="Remove image">×</button>
+        </div>
+        <div class="composer-row">
+          <button type="button" class="icon-btn attach" id="attachBtn" title="Upload image" aria-label="Upload image">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="Ask about the image…"></textarea>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </form>
+      <p class="footnote" id="footnote">Each reply uses the most recent image in the chat. Inference time is measured on the server.</p>
+    </footer>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-card">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      <strong>Drop image here</strong>
+      <span>PNG, JPG, WebP or GIF</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

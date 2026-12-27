@@ -1,0 +1,16 @@
+# Model weights and tokenizer (see README for how to download them)
+checkpoints/
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+
+# Old code kept until the new version is confirmed working
+_old_code_backup/
+
+# Local files
+.claude/
+.DS_Store
+inference_output.txt
